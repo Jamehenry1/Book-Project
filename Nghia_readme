@@ -1,0 +1,49 @@
+This is a project learning 
+    hexagonal architechture
+    restapi
+    postgres
+    quarkus
+    mvn
+
+To RUN the thing 
+    ./mvnw quarkus:dev <- this starts the environment
+    docker start bookdb <- this starts the postgres database
+
+TO STOP
+    ctrl C
+    docker stop bookdb 
+
+
+11/23/2025
+- made the project work
+
+11/24/2025
+- Set up hex architechture
+
+- worked on Book.java 
+    which is the outline of what a book is
+
+- worked on port BookRepository.java
+    which is the interface for Book creation and viewing
+
+- worked on api BookResource.java
+    which is used to view what books are in the system and create them
+    HAVE NOT worked on the UI application to create the books yet, 
+        but viewable from the /books 
+
+- worked on InMemoryBookRepo.java
+    but decided to get rid of it once database was created.
+    This is pretty much the adapter for where the book is
+        stored, view, and created. 
+    Understand this is where the books are getting place and created
+        the other layers that say book create and stuff are transfer
+        layers
+
+- worked on BookEntity.java
+    What this does is create a frame work for what a book looks like
+        in the database this is use for the Postgres.java 
+
+- worked on Postgres.java
+    This is where the book from the api(created by the 
+        BookResources.java) are moved to, and placed with in the
+        postgres database (it is in a docker container called bookdb)
